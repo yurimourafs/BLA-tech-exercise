@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "TaskManager.API": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:57181;http://localhost:57182"
+    }
+  }
+}

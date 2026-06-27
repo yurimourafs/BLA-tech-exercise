@@ -1,0 +1,66 @@
+# ==========================================
+# .NET / Visual Studio (Suporta Subpastas)
+# ==========================================
+
+# Ignora pastas de compilação em qualquer nível do projeto
+**/[Bb]in/
+**/[Oo]bj/
+**/[Dd]ebug/
+**/[Rr]elease/
+**/x64/
+**/x86/
+
+# Arquivos específicos do usuário e caches de IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+*.userosscache
+
+# Resultados de testes e relatórios de cobertura
+**/TestResults/
+*.trx
+*.coverage
+
+# Arquivos de configurações locais com dados sensíveis (Segurança)
+**/appsettings.local.json
+**/appsettings.Development.local.json
+
+# Certificados locais
+*.pfx
+*.p12
+*.cer
+
+# ==========================================
+# Angular / Node.js (Suporta Subpastas)
+# ==========================================
+
+# Dependências do Node (nunca devem ir ao Git)
+**/node_modules/
+.angular/
+
+# Logs de empacotadores e gerenciadores de pacotes
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Saída de build do Angular
+**/dist/
+**/build/
+
+# Configurações locais de ambiente
+.env
+.env.local
+.env.*.local
+
+# ==========================================
+# Sistemas Operacionais e Bancos Locais
+# ==========================================
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak
+*.db
+*.sqlite
