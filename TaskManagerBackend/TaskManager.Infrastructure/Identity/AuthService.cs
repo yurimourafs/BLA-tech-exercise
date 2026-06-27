@@ -5,6 +5,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Cryptography;
 using System.Text;
 using TaskManager.Application.Common.Interfaces;
+using TaskManager.Application.Features.Users.DTOs;
 using TaskManager.Domain.Entities;
 using TaskManager.Infrastructure.Data;
 using TaskManager.Infrastructure.Identity.Configurations;
@@ -44,18 +45,18 @@ public class AuthService : IAuthService
         return (true, "User registered successfully.");
     }
 
-    public async Task<(bool Success, string? Token, string Message)> LoginAsync(string email, string password)
+    public async Task<(bool Success, string? Token, string Message, UserDto? userDto)> LoginAsync(string email, string password)
     {
         var user = await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Email == email);
         if (user == null)
-            return (false, null, "Invalid email or password.");
+            return (false, null, "Invalid email or password.", null);
 
         var isPasswordValid = VerifyPassword(password, user.PasswordHash);
         if (!isPasswordValid)
-            return (false, null, "Invalid email or password.");
+            return (false, null, "Invalid email or password.", null);
 
         var token = GenerateJwtToken(user.Id, user.Email);
-        return (true, token, "Login successful.");
+        return (true, token, "Login successful.", new UserDto() { Id = user.Id, Email = user.Email, Name = user.Name });
     }
 
     public async Task<string?> GetUserIdFromTokenAsync(string token)

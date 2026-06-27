@@ -21,13 +21,14 @@ public class LoginUserCommandHandler : IRequestHandler<LoginUserCommand, AuthRes
 
     public async Task<AuthResponseDto> Handle(LoginUserCommand request, CancellationToken cancellationToken)
     {
-        var (success, token, message) = await _authService.LoginAsync(request.Email, request.Password);
+        var (success, token, message, user) = await _authService.LoginAsync(request.Email, request.Password);
 
         return new AuthResponseDto
         {
             Success = success,
             Message = message,
-            Token = token
+            Token = token,
+            User = user
         };
     }
 }

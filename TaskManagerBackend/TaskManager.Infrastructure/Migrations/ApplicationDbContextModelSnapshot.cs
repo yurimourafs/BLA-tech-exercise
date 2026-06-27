@@ -50,6 +50,168 @@ namespace TaskManager.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "af5bdb0e-1645-480d-a9d2-a19192b9a21d",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "default@taskmanager.com",
+                            Name = "Default User",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "b11c749d-006b-4ef7-b47c-c19a2f8028f5",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "john.doe@gmail.com",
+                            Name = "John Doe",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "1e45e0ff-b929-447a-bb09-99d5773ff271",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "alice.smith@yahoo.com",
+                            Name = "Alice Smith",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a004",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "bob.johnson@outlook.com",
+                            Name = "Bob Johnson",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a005",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "carol.williams@gmail.com",
+                            Name = "Carol Williams",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a006",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "david.brown@hotmail.com",
+                            Name = "David Brown",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a007",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "emily.davis@gmail.com",
+                            Name = "Emily Davis",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a008",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "frank.miller@icloud.com",
+                            Name = "Frank Miller",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a009",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "grace.wilson@gmail.com",
+                            Name = "Grace Wilson",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a010",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "henry.moore@outlook.com",
+                            Name = "Henry Moore",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a011",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "ivy.taylor@yahoo.com",
+                            Name = "Ivy Taylor",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a012",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "jack.anderson@gmail.com",
+                            Name = "Jack Anderson",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a013",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "kate.thomas@hotmail.com",
+                            Name = "Kate Thomas",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a014",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "leo.white@gmail.com",
+                            Name = "Leo White",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a015",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "mia.harris@outlook.com",
+                            Name = "Mia Harris",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a016",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "noah.martin@yahoo.com",
+                            Name = "Noah Martin",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a017",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "olivia.clark@gmail.com",
+                            Name = "Olivia Clark",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a018",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "paul.lewis@hotmail.com",
+                            Name = "Paul Lewis",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a019",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "ryan.walker@gmail.com",
+                            Name = "Ryan Walker",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        },
+                        new
+                        {
+                            Id = "33a1a09d-1645-480d-a9d2-a19192b9a020",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "sophia.hall@outlook.com",
+                            Name = "Sophia Hall",
+                            PasswordHash = "ibA1+a9j0Dy8AK1ilOHNoklST1UJ1/TbB0mm4P02YEQ="
+                        });
                 });
 
             modelBuilder.Entity("TaskManager.Domain.Entities.UserTask", b =>
@@ -89,6 +251,308 @@ namespace TaskManager.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("UserTasks");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572001"),
+                            CreatedAt = new DateTime(2026, 6, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Configure middleware and token validation parameters in Program.cs",
+                            DueDate = new DateTime(2026, 6, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Implement JWT Authentication",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572002"),
+                            CreatedAt = new DateTime(2026, 6, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Create core project layers: Domain, Application, Infrastructure, and API",
+                            DueDate = new DateTime(2026, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Setup Clean Architecture Scaffold",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572003"),
+                            CreatedAt = new DateTime(2026, 6, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Cover CreateUserTaskCommandHandler using Moq and FluentAssertions framework",
+                            DueDate = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Title = "Write Application Unit Tests",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572004"),
+                            CreatedAt = new DateTime(2026, 6, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Switch EF Core provider from In-Memory engine over to physical local instance",
+                            DueDate = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Configure SQL Server Database",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572005"),
+                            CreatedAt = new DateTime(2026, 6, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Extract OnModelCreating inline statements into separate Fluent API mapping files",
+                            DueDate = new DateTime(2026, 6, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Apply Entity Configurations",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572006"),
+                            CreatedAt = new DateTime(2026, 6, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Register AddHttpContextAccessor dependency hierarchy inside bootstrap configuration",
+                            DueDate = new DateTime(2026, 6, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Fix CurrentUserService DI Error",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572007"),
+                            CreatedAt = new DateTime(2026, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Intercept operational requests globally to trigger automated FluentValidation checks",
+                            DueDate = new DateTime(2026, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Title = "Create MediatR Validation Behavior",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572008"),
+                            CreatedAt = new DateTime(2026, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Initialize standalone workspace framework containing unified routing contexts",
+                            DueDate = new DateTime(2026, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Title = "Build Angular 21 Architecture Shell",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572009"),
+                            CreatedAt = new DateTime(2026, 6, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Import Aura visual design structure configurations into global styles pipeline",
+                            DueDate = new DateTime(2026, 6, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Integrate PrimeNG Styling Presets",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572010"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Rebuild legacy component classes using lightweight functional signalStore blocks",
+                            DueDate = new DateTime(2026, 7, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Title = "Refactor UserSession NgRx Store",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572011"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Enforce strict boolean casting properties on state authentication selector signals",
+                            DueDate = new DateTime(2026, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Implement Double-Bang Operator Fix",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572012"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Consolidate inline layouts, scss blocks, and lifecycle logics inside a single file",
+                            DueDate = new DateTime(2026, 7, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Title = "Unify Frontend Single File Components",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572013"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Explicitly declare core navigation modules within component metadata arrays",
+                            DueDate = new DateTime(2026, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Fix RouterLink Unknown Reference Error",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572014"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Import CommonModule references into datatable grid rendering files",
+                            DueDate = new DateTime(2026, 7, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Resolve DatePipe Compilation Warnings",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572015"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Drop legacy packages since PrimeNG v21 utilizes native fluid CSS transitions",
+                            DueDate = new DateTime(2026, 7, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Remove Obsolete Animations Package",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572016"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Append missing rootDir configurations to satisfy compile tracking properties",
+                            DueDate = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Patch tsconfig app output boundaries",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572017"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Configure explicit withHashLocation routing strategies into core app configurations",
+                            DueDate = new DateTime(2026, 7, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 2,
+                            Title = "Fix Deep Linking MIME Type Failures",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572018"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Swap destructuring if directives with native hidden layout property bindings",
+                            DueDate = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Title = "Stabilize Paginator State Contexts",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572019"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Map data indicators directly to async loading state control signals",
+                            DueDate = new DateTime(2026, 7, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Title = "Hook Native Table Loading Overlays",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572020"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Introduce database level Skip and Take operations returning unified total counts",
+                            DueDate = new DateTime(2026, 7, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Optimize Server Side Task Pagination",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572021"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Expose query parameters for page filtering through minimal API parameters",
+                            DueDate = new DateTime(2026, 7, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Create Paged Task Query Endpoints",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572022"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Design input forms encapsulating textareas and calendar controls",
+                            DueDate = new DateTime(2026, 7, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Build Task Creation Dialog Modal",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572023"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Leverage existing paginated user lists to fetch assignees during typing loops",
+                            DueDate = new DateTime(2026, 7, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Integrate Task Autocomplete Searches",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572024"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Declare explicit list formatting items using custom template components",
+                            DueDate = new DateTime(2026, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Fix Object Object String Serialization",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572025"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Trace login success handler endpoints to stop pushing null references",
+                            DueDate = new DateTime(2026, 7, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Debug User Session Identity Storage",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572026"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Bind unified toast listeners to capture transactional feedback from APIs",
+                            DueDate = new DateTime(2026, 7, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Configure Global Toast Interceptors",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572027"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Write advanced match validators preventing password mismatch signup loops",
+                            DueDate = new DateTime(2026, 7, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Enforce Cross-Field Form Controls",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572028"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Enforce multi-tenant where boundaries inside data layer repository scripts",
+                            DueDate = new DateTime(2026, 7, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Secure Server Data Query Scopes",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572029"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Append precise launchUrls to force automated swagger route launches",
+                            DueDate = new DateTime(2026, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Clean launchSettings profiles config",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        },
+                        new
+                        {
+                            Id = new Guid("ca703080-692a-43c3-8822-22a00e572030"),
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Draft slide decks highlighting software choices, DDD patterns and AI metrics",
+                            DueDate = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 0,
+                            Title = "Prepare Tech Exercise Presentation",
+                            UserId = "af5bdb0e-1645-480d-a9d2-a19192b9a21d"
+                        });
                 });
 
             modelBuilder.Entity("TaskManager.Domain.Entities.UserTask", b =>

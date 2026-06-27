@@ -12,7 +12,7 @@ using TaskManager.Infrastructure.Data;
 namespace TaskManager.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260627010454_InitialCreate")]
+    [Migration("20260627194010_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

@@ -20,13 +20,43 @@ public class UserTaskRepository : IUserTaskRepository
             .FirstOrDefaultAsync(t => t.Id == id, cancellationToken);
     }
 
-    public async Task<IEnumerable<UserTask>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default)
+    public async Task<(IEnumerable<UserTask> Items, int TotalCount)> GetPagedByUserIdAsync(
+    string userId,
+    int pageNumber,
+    int pageSize,
+    string? title = null,
+    string? fromDate = null,
+    string? toDate = null,
+    CancellationToken cancellationToken = default)
     {
-        return await _context.UserTasks
+        var query = _context.UserTasks
             .AsNoTracking()
-            .Where(t => t.UserId == userId)
+            .Where(t => t.UserId == userId);
+
+        if (!string.IsNullOrWhiteSpace(title))
+        {
+            query = query.Where(t => t.Title.Contains(title));
+        }
+
+        if (!string.IsNullOrWhiteSpace(fromDate) && DateTime.TryParse(fromDate, out var parsedFrom))
+        {
+            query = query.Where(t => t.DueDate >= parsedFrom.Date);
+        }
+
+        if (!string.IsNullOrWhiteSpace(toDate) && DateTime.TryParse(toDate, out var parsedTo))
+        {
+            query = query.Where(t => t.DueDate <= parsedTo.Date);
+        }
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var items = await query
             .OrderByDescending(t => t.CreatedAt)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync(cancellationToken);
+
+        return (items, totalCount);
     }
 
     public async Task AddAsync(UserTask task, CancellationToken cancellationToken = default)

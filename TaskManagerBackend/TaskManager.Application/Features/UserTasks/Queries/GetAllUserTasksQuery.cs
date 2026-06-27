@@ -6,7 +6,12 @@ namespace TaskManager.Application.Features.Tasks.Queries;
 
 public class GetAllUserTasksQuery : IRequest<GetUserTasksResponseDto>
 {
+    public int PageNumber { get; init; } = 1;
+    public int PageSize { get; init; } = 10;
     public string UserId { get; set; } = null!;
+    public string? Title { get; init; }
+    public string? FromDate { get; init; }
+    public string? ToDate { get; init; }
 }
 
 public class GetAllTasksQueryHandler : IRequestHandler<GetAllUserTasksQuery, GetUserTasksResponseDto>
@@ -22,13 +27,19 @@ public class GetAllTasksQueryHandler : IRequestHandler<GetAllUserTasksQuery, Get
 
     public async Task<GetUserTasksResponseDto> Handle(GetAllUserTasksQuery request, CancellationToken cancellationToken)
     {
-        var tasks = await _unitOfWork.UserTasks.GetAllByUserIdAsync(request.UserId, cancellationToken);
-        var taskList = tasks.ToList();
+        var result = await _unitOfWork.UserTasks.GetPagedByUserIdAsync(
+            request.UserId,
+            request.PageNumber,
+            request.PageSize,
+            request.Title,
+            request.FromDate,
+            request.ToDate,
+            cancellationToken);
 
         return new GetUserTasksResponseDto
         {
-            Tasks = _mapper.Map<IEnumerable<UserTaskDto>>(taskList),
-            TotalCount = taskList.Count
+            Tasks = _mapper.Map<IEnumerable<UserTaskDto>>(result.Items),
+            TotalCount = result.TotalCount
         };
     }
 }

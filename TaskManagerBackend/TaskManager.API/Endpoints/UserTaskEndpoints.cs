@@ -80,10 +80,23 @@ public static class UserTaskEndpoints
     }
 
     private static async Task<IResult> GetAllUserTasks(
+        [FromQuery] int? pageNumber,
+        [FromQuery] int? pageSize,
+        [FromQuery] string? title,
+        [FromQuery] string? fromDate,
+        [FromQuery] string? toDate,
         ICurrentUserService currentUser,
         IMediator mediator)
     {
-        var query = new GetAllUserTasksQuery { UserId = currentUser.UserId! };
+        var query = new GetAllUserTasksQuery
+        {
+            UserId = currentUser.UserId!,
+            PageNumber = pageNumber ?? 1,
+            PageSize = pageSize ?? 10,
+            Title = title,
+            FromDate = fromDate,
+            ToDate = toDate
+        };
         var result = await mediator.Send(query);
         return Results.Ok(result);
     }

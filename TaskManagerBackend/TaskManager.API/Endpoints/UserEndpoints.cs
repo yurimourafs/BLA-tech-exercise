@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using TaskManager.Application.Features.Users.DTOs;
 using TaskManager.Application.Features.Users.Queries;
 
@@ -21,10 +22,20 @@ public static class UserEndpoints
     }
 
     private static async Task<IResult> GetAllUsers(
+        [FromQuery] int? pageNumber,
+        [FromQuery] int? pageSize,
+        [FromQuery] string? searchTerm,
         IMediator mediator)
     {
-        var query = new GetAllUsersQuery();
+        var query = new GetAllUsersPagedQuery
+        {
+            PageNumber = pageNumber ?? 1,
+            PageSize = pageSize ?? 10,
+            SearchTerm = searchTerm
+        };
+
         var result = await mediator.Send(query);
+
         return Results.Ok(result);
     }
 }
