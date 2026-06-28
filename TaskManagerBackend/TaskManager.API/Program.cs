@@ -1,8 +1,10 @@
+using Microsoft.EntityFrameworkCore;
 using TaskManager.API.Endpoints;
 using TaskManager.API.Extensions;
 using TaskManager.API.Middleware;
 using TaskManager.Application;
 using TaskManager.Infrastructure;
+using TaskManager.Infrastructure.Data;
 using TaskManager.Infrastructure.Identity.Configurations;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -65,5 +67,8 @@ app.UseAuthorization();
 app.MapAuthEndpoints();
 app.MapTaskEndpoints();
 app.MapUserEndpoints();
+
+// Ensure that any pending migrations are applied automatically on application startup. This is particularly useful in containerized environments where the database schema may need to be updated before the application can function correctly.
+app.ApplyPendingMigrations();
 
 app.Run();
