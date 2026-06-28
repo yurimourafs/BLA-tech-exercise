@@ -11,7 +11,9 @@ public static class DependencyInjection
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
         // AutoMapper
-        services.AddAutoMapper(typeof(MappingProfile));
+        services.AddAutoMapper(cfg => {
+            cfg.AddProfile<MappingProfile>();
+        });
 
         // MediatR
         services.AddMediatR(cfg => {

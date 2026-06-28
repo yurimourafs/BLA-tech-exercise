@@ -1,64 +1,76 @@
+﻿using Moq;
 using FluentAssertions;
-using Moq;
-using TaskManager.Application.Common.Interfaces;
-using TaskManager.Application.Features.Auth.Commands;
 using Xunit;
+using TaskManager.Application.Features.Auth.Commands;
+using TaskManager.Application.Common.Interfaces;
 
-namespace TaskManager.UnitTests.Features.Auth.Commands;
+namespace TaskManager.Application.UnitTests.Features.Auth.Commands;
 
 public class RegisterUserCommandHandlerTests
 {
-    private readonly Mock<IAuthService> _mockAuthService;
-    private readonly RegisterUserCommandHandler _handler;
-
-    public RegisterUserCommandHandlerTests()
-    {
-        _mockAuthService = new Mock<IAuthService>();
-        _handler = new RegisterUserCommandHandler(_mockAuthService.Object);
-    }
-
     [Fact]
-    public async Task Handle_WithValidCommand_ShouldRegisterUserSuccessfully()
+    public async Task Handle_Should_ReturnSuccess_When_EmailIsUnique()
     {
         // Arrange
         var command = new RegisterUserCommand
         {
-            Email = "test@example.com",
+            Name = "New User",
+            Email = "unique.email@taskmanager.com",
             Password = "SecurePassword123!",
             ConfirmPassword = "SecurePassword123!"
         };
 
-        _mockAuthService.Setup(x => x.RegisterAsync(command.Email, command.Password))
+        // Mocking the downstream behavioral contract interface
+        var authServiceMock = new Mock<IAuthService>();
+
+        // Simulates a successful registration response tuple from the business layer service
+        authServiceMock
+            .Setup(s => s.RegisterAsync(command.Name, command.Email, command.Password))
             .ReturnsAsync((true, "User registered successfully."));
 
+        var handler = new RegisterUserCommandHandler(authServiceMock.Object);
+
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await handler.Handle(command, CancellationToken.None);
 
         // Assert
         result.Should().NotBeNull();
         result.Success.Should().BeTrue();
         result.Message.Should().Be("User registered successfully.");
+
+        // Verifies the service boundary contract was executed exactly once
+        authServiceMock.Verify(s => s.RegisterAsync(command.Name, command.Email, command.Password), Times.Once);
     }
 
     [Fact]
-    public async Task Handle_WithDuplicateEmail_ShouldReturnFailure()
+    public async Task Handle_Should_ReturnFailure_When_EmailAlreadyExists()
     {
         // Arrange
         var command = new RegisterUserCommand
         {
-            Email = "existing@example.com",
-            Password = "SecurePassword123!",
-            ConfirmPassword = "SecurePassword123!"
+            Name = "Existing User",
+            Email = "duplicate.email@taskmanager.com",
+            Password = "AnotherPassword123!",
+            ConfirmPassword = "AnotherPassword123!"
         };
 
-        _mockAuthService.Setup(x => x.RegisterAsync(command.Email, command.Password))
+        var authServiceMock = new Mock<IAuthService>();
+
+        // Simulates a business rejection rule mapping when an email constraint collision occurs
+        authServiceMock
+            .Setup(s => s.RegisterAsync(command.Name, command.Email, command.Password))
             .ReturnsAsync((false, "Email already registered."));
 
+        var handler = new RegisterUserCommandHandler(authServiceMock.Object);
+
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await handler.Handle(command, CancellationToken.None);
 
         // Assert
+        result.Should().NotBeNull();
         result.Success.Should().BeFalse();
         result.Message.Should().Be("Email already registered.");
+
+        authServiceMock.Verify(s => s.RegisterAsync(command.Name, command.Email, command.Password), Times.Once);
     }
 }

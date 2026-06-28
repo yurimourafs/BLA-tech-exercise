@@ -1,66 +1,85 @@
-using FluentAssertions;
+﻿using FluentAssertions;
 using Moq;
 using TaskManager.Application.Common.Interfaces;
 using TaskManager.Application.Features.Auth.Commands;
+using TaskManager.Application.Features.Users.DTOs;
 using Xunit;
 
-namespace TaskManager.UnitTests.Features.Auth.Commands;
+namespace TaskManager.Application.UnitTests.Features.Auth.Commands;
 
 public class LoginUserCommandHandlerTests
 {
-    private readonly Mock<IAuthService> _mockAuthService;
-    private readonly LoginUserCommandHandler _handler;
-
-    public LoginUserCommandHandlerTests()
-    {
-        _mockAuthService = new Mock<IAuthService>();
-        _handler = new LoginUserCommandHandler(_mockAuthService.Object);
-    }
-
     [Fact]
-    public async Task Handle_WithValidCredentials_ShouldReturnToken()
+    public async Task Handle_Should_ReturnTokenAndSuccess_When_CredentialsAreValid()
     {
         // Arrange
         var command = new LoginUserCommand
         {
-            Email = "test@example.com",
-            Password = "SecurePassword123!"
+            Email = "valid.user@taskmanager.com",
+            Password = "CorrectPassword123!"
         };
 
-        var token = "jwt-token-here";
+        var expectedUserDto = new UserDto
+        {
+            Id = "user-guid-id",
+            Name = "Valid User",
+            Email = "valid.user@taskmanager.com"
+        };
 
-        _mockAuthService.Setup(x => x.LoginAsync(command.Email, command.Password))
-            .ReturnsAsync((true, token, "Login successful."));
+        var authServiceMock = new Mock<IAuthService>();
+
+        // Simulates a successful login authentication tuple from the service layer
+        authServiceMock
+            .Setup(s => s.LoginAsync(command.Email, command.Password))
+            .ReturnsAsync((true, "generated-jwt-token", "Login successful.", expectedUserDto));
+
+        var handler = new LoginUserCommandHandler(authServiceMock.Object);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await handler.Handle(command, CancellationToken.None);
 
         // Assert
         result.Should().NotBeNull();
         result.Success.Should().BeTrue();
-        result.Token.Should().Be(token);
         result.Message.Should().Be("Login successful.");
+        result.Token.Should().Be("generated-jwt-token");
+        result.User.Should().NotBeNull();
+        result.User!.Id.Should().Be("user-guid-id");
+        result.User.Name.Should().Be("Valid User");
+
+        // Verifies the backend auth service boundary was invoked exactly once
+        authServiceMock.Verify(s => s.LoginAsync(command.Email, command.Password), Times.Once);
     }
 
     [Fact]
-    public async Task Handle_WithInvalidCredentials_ShouldReturnFailure()
+    public async Task Handle_Should_ReturnFailure_When_CredentialsAreInvalid()
     {
         // Arrange
         var command = new LoginUserCommand
         {
-            Email = "test@example.com",
-            Password = "WrongPassword"
+            Email = "wrong.user@taskmanager.com",
+            Password = "WrongPassword123!"
         };
 
-        _mockAuthService.Setup(x => x.LoginAsync(command.Email, command.Password))
-            .ReturnsAsync((false, null, "Invalid email or password."));
+        var authServiceMock = new Mock<IAuthService>();
+
+        // Simulates a failed security credentials check outcome tuple
+        authServiceMock
+            .Setup(s => s.LoginAsync(command.Email, command.Password))
+            .ReturnsAsync((false, null!, "Invalid email or password.", null));
+
+        var handler = new LoginUserCommandHandler(authServiceMock.Object);
 
         // Act
-        var result = await _handler.Handle(command, CancellationToken.None);
+        var result = await handler.Handle(command, CancellationToken.None);
 
         // Assert
+        result.Should().NotBeNull();
         result.Success.Should().BeFalse();
-        result.Token.Should().BeNull();
         result.Message.Should().Be("Invalid email or password.");
+        result.Token.Should().BeNull();
+        result.User.Should().BeNull();
+
+        authServiceMock.Verify(s => s.LoginAsync(command.Email, command.Password), Times.Once);
     }
 }
